@@ -1,0 +1,253 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    padding: 20px;
+}
+
+/* ── Card ── */
+.card {
+    width: 100%;
+    max-width: 460px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 30px;
+    padding: 44px 36px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255,255,255,0.08);
+    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Header ── */
+.header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.emoji {
+    font-size: 56px;
+    display: block;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 0 16px rgba(167,139,250,0.7));
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-6px); }
+}
+
+h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #f0eeff;
+    margin-bottom: 6px;
+}
+
+.header p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* ── Input ── */
+.input-box {
+    margin-bottom: 22px;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 16px 20px;
+    font-size: 22px;
+    font-family: inherit;
+    font-weight: 600;
+    text-align: center;
+    color: white;
+    background: rgba(255,255,255,0.07);
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    outline: none;
+    transition: border-color 0.3s, background 0.3s;
+}
+
+input[type="number"]::placeholder {
+    color: rgba(255,255,255,0.25);
+    font-weight: 400;
+    font-size: 16px;
+}
+
+input[type="number"]:focus {
+    border-color: #a78bfa;
+    background: rgba(167,139,250,0.1);
+}
+
+/* hide spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+/* ── Selects Row ── */
+.selects {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    margin-bottom: 26px;
+}
+
+.select-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+label {
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding-left: 4px;
+}
+
+select {
+    width: 100%;
+    padding: 13px 36px 13px 14px;
+    font-size: 13px;
+    font-family: inherit;
+    font-weight: 500;
+    color: white;
+    background: rgba(255,255,255,0.07);
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 14px;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='rgba(255,255,255,0.35)'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 13px center;
+    transition: border-color 0.3s, background 0.3s;
+}
+
+select:focus {
+    border-color: #a78bfa;
+    background-color: rgba(167,139,250,0.1);
+}
+
+select option {
+    background: #1e1b4b;
+    color: white;
+}
+
+/* ── Swap Button ── */
+.swap {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.07);
+    color: #a78bfa;
+    font-size: 20px;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.25s, transform 0.4s;
+    margin-bottom: 1px;
+}
+
+.swap:hover {
+    background: rgba(167,139,250,0.2);
+    transform: rotate(180deg);
+}
+
+/* ── Convert Button ── */
+.convert-btn {
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+    font-family: inherit;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, #6d28d9 0%, #a78bfa 100%);
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 24px rgba(109,40,217,0.45);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.convert-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(109,40,217,0.6);
+}
+
+.convert-btn:active {
+    transform: translateY(0);
+}
+
+/* ── Result ── */
+#result {
+    margin-top: 22px;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    color: #c4b5fd;
+    background: rgba(167,139,250,0.08);
+    border: 1.5px solid rgba(167,139,250,0.2);
+    border-radius: 16px;
+    padding: 16px;
+    transition: all 0.3s ease;
+    letter-spacing: 0.3px;
+}
+
+#result.error {
+    font-size: 13px;
+    font-weight: 500;
+    color: #fca5a5;
+    background: rgba(248,113,113,0.08);
+    border-color: rgba(248,113,113,0.25);
+}
+
+#result.success {
+    animation: pop 0.35s ease;
+}
+
+@keyframes pop {
+    0%   { transform: scale(0.96); }
+    60%  { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+
+/* ── Formula Box ── */
+.formula-box {
+    margin-top: 14px;
+    min-height: 0;
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+    letter-spacing: 0.3px;
+    transition: all 0.3s;
+}
